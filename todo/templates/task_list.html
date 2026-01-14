@@ -1,0 +1,54 @@
+{% extends 'base.html' %}
+{% load static %}
+
+{% block title %}Task list
+<!DOCTYPE html>
+<html>
+<head>
+    <title>My To-Do List</title>
+    <link rel="stylesheet" href="{% static 'style.css' %}">
+</head>
+<body>
+
+<!-- NAVBAR -->
+<div class="navbar">
+    <h3>To-Do App</h3>
+    <div>
+        <a href="{% url 'task_list' %}">Tasks</a>
+        <a href="{% url 'logout' %}">Logout</a>
+    </div>
+</div>
+
+<div class="container">
+
+    <h2>My To-Do List</h2>
+
+    <form method="post">
+        {% csrf_token %}
+        <input type="text" name="title" placeholder="New task" required>
+        <button type="submit">Add</button>
+    </form>
+
+    <ul>
+        {% for task in tasks %}
+            <li class="task-item">
+                {% if task.completed %}
+                    <span class="completed">{{ task.title }}</span>
+                {% else %}
+                    <span>{{ task.title }}</span>
+                    <a href="{% url 'complete_task' task.id %}">✔</a>
+                {% endif %}
+                <a href="{% url 'delete_task' task.id %}">❌</a>
+            </li>
+        {% empty %}
+            <li>No tasks yet</li>
+        {% endfor %}
+    </ul>
+
+    <a class="logout" href="{% url 'dashboard' %}">Logout</a>
+
+</div>
+
+</body>
+</html>
+{% endblock %}

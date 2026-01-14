@@ -1,0 +1,50 @@
+{% extends 'base.html' %}
+{% load static %}
+
+{% block title %}Dashboard
+
+<!DOCTYPE html>
+<html>
+<head>
+    <title>To-Do App Dashboard</title>
+    <link rel="stylesheet" href="{% static 'style.css' %}">
+</head>
+<body>
+
+<!-- NAVBAR -->
+<div class="navbar">
+    <h3>To-Do App</h3>
+    <div>
+        {% if user.is_authenticated %}
+            <a href="{% url 'dashboard' %}">Dashboard</a>
+            <a href="{% url 'logout' %}">Logout</a>
+        {% else %}
+            <a href="{% url 'login' %}">Login</a>
+            <a href="{% url 'register' %}">Register</a>
+        {% endif %}
+        <a href="/admin/">Admin</a>
+    </div>
+</div>
+
+<!-- MAIN CONTENT -->
+<div class="container">
+
+    <h2>Welcome to To-Do App Dashboard</h2>
+
+    <h3>User Actions</h3>
+    <ul>
+        <li><a href="{% url 'register' %}">Register</a></li>
+        <li><a href="{% url 'login' %}">Login</a></li>
+        <li><a href="{% url 'task_list' %}">Task List (requires login)</a></li>
+    </ul>
+
+    {% if user.is_authenticated %}
+        <h3>Account</h3>
+        <p><strong>Logged in as:</strong> {{ user.username }}</p>
+    {% endif %}
+
+</div>
+
+</body>
+</html>
+{% endblock %}
